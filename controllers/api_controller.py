@@ -8,6 +8,7 @@
 # Toda recusa tem o mesmo formato: {"erro": "mensagem"}.
 
 from flask import Blueprint, request, session, jsonify
+from models import palestrante
 from models.palestrante import Palestrante
 from dao.palestrante_dao import PalestranteDAO
 
@@ -49,3 +50,12 @@ def buscar(id):
 # Sucesso: 204, sem corpo. Se o id nao existir: 404 com
 # {"erro": "Palestrante nao encontrado."}.
 # =====================================================================
+@api_bp.route("/palestrantes/<int:id>", methods=["DELETE"])
+def excluir(id):
+    palestrante = PalestranteDAO.buscar_por_id(id)
+    if palestrante is None:
+        return jsonify({"erro": "Palestrante nao encontrado."}), 404
+ 
+    PalestranteDAO.excluir(palestrante)
+
+    return "", 204
