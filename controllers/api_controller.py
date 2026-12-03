@@ -34,7 +34,15 @@ def listar():
 # Escreva aqui a rota GET /api/palestrantes/<id>, que devolve UM registro.
 # Se o id nao existir, a resposta e 404 com {"erro": "Palestrante nao encontrado."}.
 # =====================================================================
+@api_bp.route("/palestrantes/<int:id>", methods=["GET"])
+def buscar(id):
+    palestrante = PalestranteDAO.buscar_por_id(id)
 
+    if palestrante is None:
+
+        return jsonify({"erro": "Palestrante nao encontrado."}), 404
+
+    return jsonify(palestrante.para_dicionario())
 
 # ===== ITEM 9 ========================================================
 # Escreva aqui a rota DELETE /api/palestrantes/<id>, que remove UM registro.
