@@ -45,6 +45,16 @@ def editar(id):
     # O formulario de edicao e enviado para esta rota por POST, mas nada
     # e gravado. Trate aqui o envio: grave a alteracao e volte a listagem.
     # =================================================================
+    if request.method == "POST":
+
+        PalestranteDAO.atualizar(
+            palestrante,
+            request.form["nome"],
+            request.form["tema"],
+            request.form["minutos"]
+        )
+        flash("Palestrante atualizado.")
+        return redirect(url_for("palestrante.index"))
 
     return render_template("editar.html", palestrante=palestrante)
 
