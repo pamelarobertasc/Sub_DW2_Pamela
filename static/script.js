@@ -42,6 +42,23 @@ if (botaoAtualizar && lista) {
     // SEM recarregar. Use as funcoes que ja existem neste arquivo.
     // Se nao for possivel falar com o servidor, avise na tela.
     // ================================================================
+    fetch("/api/palestrantes")
+      .then(function (resposta) {
+
+        if (!resposta.ok) {
+          throw new Error("O servidor recusou a consulta: " + resposta.status);
+        }
+
+        return resposta.json();
+      })
+      .then(function (dados) {
+
+        desenharLista(dados);
+      })
+      .catch(function (erro) {
+
+        mostrarAviso("Não foi possível atualizar a lista. " + erro.message);
+      });
 
   });
 
