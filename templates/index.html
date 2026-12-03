@@ -25,9 +25,9 @@
          - havendo registros, a contagem, no formato:  N registro(s).
          - nao havendo nenhum, a frase:  Nenhum palestrante cadastrado.
        ================================================================== -->
-  {% if participantes %}
+  {% if palestrantes %}
     {# length calcula a quantidade; a expressão abaixo imprime o resultado. #}
-    <p>{{ palestrante|length }} registro(s).</p>
+    <p>{{ palestrantes|length }} registro(s).</p>
   {% else %}
     <p>Nenhum palestrante cadastrado.</p>
   {% endif %}
