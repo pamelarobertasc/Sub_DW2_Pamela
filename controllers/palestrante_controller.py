@@ -13,9 +13,31 @@ palestrante_bp = Blueprint("palestrante", __name__)
 # Hoje qualquer pessoa abre as paginas deste Blueprint sem entrar no
 # sistema. Escreva aqui a protecao, em um ponto so.
 # =====================================================================
+@palestrante_bp.before_request
+def exigir_login():
+
+    if not session.get("usuario_id"):
+
+        return redirect(url_for("auth.login"))
 
 
-# Listagem (GET) e cadastro (POST) na mesma rota
+@palestrante_bp.route("/", methods=["GET", "POST"])
+def index():
+
+    if request.method == "POST":
+
+        palestrante = Palestrante(
+            nome=request.form["nome"],
+            tema=request.form["tema"],
+            minutos=request.form["minutos"]
+        )
+
+        PalestranteDAO.salvar(palestrante)
+
+        flash("Palestrante cadastrado.")
+
+        return redirect(url_for("palestrante.index"))
+
 @palestrante_bp.route("/", methods=["GET", "POST"])
 def index():
     if request.method == "POST":
@@ -45,8 +67,9 @@ def editar(id):
     # O formulario de edicao e enviado para esta rota por POST, mas nada
     # e gravado. Trate aqui o envio: grave a alteracao e volte a listagem.
     # =================================================================
-    if request.method == "POST":
 
+    if request.method == "POST":
+        # O DAO já atribui os campos e chama db.session.commit().
         PalestranteDAO.atualizar(
             palestrante,
             request.form["nome"],
