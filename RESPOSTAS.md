@@ -1,18 +1,18 @@
 # Respostas — Prova Prática Individual de DW2 — Versão A
 
-Nome:
-RA:
+Nome: Pâmela Roberta de Souza Custódio
+RA: 
 
 ## R1 (Item 10)
 
-Status da página  /  :
+Status da página  /  : 302, com Location apontando para /login.
 
-Status da API  /api/palestrantes  :
+Status da API  /api/palestrantes  : 401, com JSON de autenticação necessária.
 
 Explicação:
 
 ## R2 (Item 11)
 
-Status observado:
+Status observado: 
 
 Explicação:

@@ -18,7 +18,7 @@ from dao.usuario_dao import UsuarioDAO
 
 app = Flask(__name__)
 
-app.config["SQLALCHEMY_DATABASE_URI"] = "sqlite:///prova.db"
+app.config["SQLALCHEMY_DATABASE_URI"] = "sqliste:///prova.db"
 app.secret_key = "dw2-prova-pratica"
 
 db.init_app(app)
