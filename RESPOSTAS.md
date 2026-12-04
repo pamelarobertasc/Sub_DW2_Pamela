@@ -5,14 +5,14 @@ RA:
 
 ## R1 (Item 10)
 
-Status da página  /  : 302, com Location apontando para /login.
+Status da página  /  : 302.
 
-Status da API  /api/palestrantes  : 401, com JSON de autenticação necessária.
+Status da API  /api/palestrantes  : 401.
 
 Explicação:
 
 ## R2 (Item 11)
 
-Status observado: 
+Status observado: 405.
 
 Explicação:
